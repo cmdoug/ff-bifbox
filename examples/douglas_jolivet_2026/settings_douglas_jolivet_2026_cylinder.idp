@@ -41,12 +41,13 @@
   int BCwall = 4;
   int BClat = 5;
 // Define solution monitors to extract: here x and y forces on BCwall
+  macro div(u) ( dx(u) + dy(u#y) ) // velocity divergence
   macro getmonitors(){
     fespace Xh1(Thg, P2);
     Xh1 UX = ubg;
     monitors["uxmin"] = UX[].min;
-    monitors["Fx"] = int1d(Thg, BCwall)(ubgp*N.x - params["1/Re"]*(N.x*(dx(ubg) - dy(ubgy)) + N.y*(dx(ubgy) + dy(ubg))));
-    monitors["Fy"] = int1d(Thg, BCwall)(ubgp*N.y - params["1/Re"]*(N.x*(dx(ubgy) + dy(ubg)) + N.y*(dy(ubgy) - dx(ubg))));
+    monitors["Fx"] = int1d(Thg, BCwall)(ubgp*N.x - params["1/Re"]*(2.0*N.x*(dx(ubg) - div(ubg)/3.0) + N.y*(dx(ubgy) + dy(ubg))));
+    monitors["Fy"] = int1d(Thg, BCwall)(ubgp*N.y - params["1/Re"]*(N.x*(dx(ubgy) + dy(ubg)) + 2.0*N.y*(dy(ubgy) - div(ubg)/3.0)));
     monitors["Re"] = 1.0/params["1/Re"];
     monitors["Ma"] = sqrt(params["Ma^2"]);
   }

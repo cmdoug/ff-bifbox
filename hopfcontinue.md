@@ -454,7 +454,7 @@ while (!stopflag){
     ChangeNumbering(J, uma[], qma, inverse = true);
     string savefile = "";
     if (normalform){
-      complex[int] Rp(ub[].n);
+      complex[int] pP(J.n), Rp(ub[].n);
       complex[int,int] qWNL((wnlsave ? paramnames.n : 0), J.n);
       //  A: fundamental modification due to parameter change and quadratic interaction with fundamental
       ChangeNumbering(J, um[], qm, inverse = true, exchange = true);
@@ -467,8 +467,8 @@ while (!stopflag){
       ik.im = 0;
       iomega = 0;
       J = vJ(XMh, XMh, tgv = TGV);
-      KSPSolveHermitianTranspose(J, qP, qma);
-      ChangeNumbering(J, Rp, qma, inverse = true);
+      KSPSolveHermitianTranspose(J, qP, pP);
+      ChangeNumbering(J, Rp, pP, inverse = true);
       sym = sym1;
       ik.im = sym1;
       iomega = 1i*omega;
@@ -496,7 +496,7 @@ while (!stopflag){
       iomega2 = iomega;
       um2[] = -0.5*um[];
       um3[] = vH(0, XMh, tgv = -10);
-      ChangeNumbering(J, um3[], qma);
+      ChangeNumbering(J, um3[], pP);
       //  B: steady forcing due to quadratic nonlinear interaction
       sym = 0;
       ik2.im = -sym1;
@@ -514,8 +514,8 @@ while (!stopflag){
       ik.im = 2*sym1;
       iomega = 2i*omega;
       J = vJ(XMh, XMh, tgv = TGV);
-      KSPSolve(J, qma, qma);
-      ChangeNumbering(J, um[], qma, inverse = true, exchange = true);
+      KSPSolve(J, pP, pP);
+      ChangeNumbering(J, um[], pP, inverse = true, exchange = true);
       sym = sym1;
       Rp = vH(0, XMh, tgv = -10);
       IFMACRO(cubic)
@@ -561,7 +561,7 @@ while (!stopflag){
         }
         ChangeNumbering(J, vec[0][], qP, inverse = true); // FreeFEM to PETSc
         savemode(savefile + "_wnl_AAs", "", savefile + ".hopf", meshout, vec, val, sym, true);
-        ChangeNumbering(J, vec[0][], qma, inverse = true); // FreeFEM to PETSc
+        ChangeNumbering(J, vec[0][], pP, inverse = true); // FreeFEM to PETSc
         val = 2i*omega;
         sym = 2*sym1;
         savemode(savefile + "_wnl_AA", "", savefile + ".hopf", meshout, vec, val, sym, true);
