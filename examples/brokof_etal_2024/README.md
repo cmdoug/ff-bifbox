@@ -46,9 +46,9 @@ where:
 - $`I_{x\text{mom},i}=-\frac{1}{2}\left(\rho-\frac{\bar{\rho}}{\bar{c}}u_x\right)\left[\left(\bar{c}+\bar{u}_x\right)^2R_{in}+\left(\bar{u}_x - \bar{c}\right)^2\right]`$
 - $`I_{\text{mass},o}=\frac{1}{2}\left(\rho+\frac{\bar{\rho}}{\bar{c}}u_x\right)\left[\left(\bar{c}+\bar{u}_x\right)+\left(\bar{u}_x - \bar{c}\right)R_{out}\right]`$
 - $`I_{x\text{mom},o}=\frac{1}{2}\left(\rho+\frac{\bar{\rho}}{\bar{c}}u_x\right)\left[\left(\bar{c}+\bar{u}_x\right)^2+\left(\bar{u}_x - \bar{c}\right)^2R_{out}\right]`$
-- $`c=\frac{\sqrt{\bar{T}}}{Ma}`$
+- $`\bar{c}=\frac{\sqrt{\bar{T}}}{Ma}`$
 
-The present implementation is based on a weak formulation of these equations. Density is eliminated as an unknown using the equation of state, test functions are introduced, and the equations are integrated over the axisymmetric domain $`\Omega`$ with boundary $`\partial\Omega=\Gamma_i+\Gamma_w+\Gamma_s+\Gamma_o`$. Solutions $`\vec{q}=\left(u_i,Y,T,p\right)^T`$ are then sought, in the appropriate spaces, such that for all test functions $`\vec{\check{q}}=\left(\check{u}_i,\check{Y},\check{T},\check{p}\right)^T`$,
+The present implementation is based on a weak formulation of these equations. Density is eliminated as an unknown using the equation of state, test functions are introduced, and the equations are integrated over the planar domain $`\Omega`$ with boundary $`\partial\Omega=\Gamma_i+\Gamma_w+\Gamma_s+\Gamma_o`$. Solutions $`\vec{q}=\left(u_i,Y,T,p\right)^T`$ are then sought, in the appropriate spaces, such that for all test functions $`\vec{\check{q}}=\left(\check{u}_i,\check{Y},\check{T},\check{p}\right)^T`$,
 
 $$
 \begin{align*}
