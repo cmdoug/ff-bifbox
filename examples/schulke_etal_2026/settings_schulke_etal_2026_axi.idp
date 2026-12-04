@@ -3,8 +3,6 @@
 // Chris Douglas
 // christopher.douglas@duke.edu
 //
-// NOTE: When starting a project this is one of the main files that should be edited
-//
 // Set dimension macro for 'macro_ddm.idp' (2)
   macro dimension()2//EOM
 // Declare that cubic and quartic nonlinear terms exist and their partials are defined

@@ -6,8 +6,8 @@ This file shows an example `ff-bifbox` workflow for reproducing the results in t
 	author = {Schulke, Gretchen and Wang, Chuhan and Douglas, Christopher M.},
 	year = {2026},
 	journal = {Journal of Engineering for Gas Turbines and Power},
-  publisher = {The American Society of Mechanical Engineers},
-	note = {accepted manuscript}
+  publisher = {Wiley},
+	doi = {https://doi.org/10.1002/jegt.70184}
 }
 ```
 The commands below illustrate how to perform a bifurcation analysis of a lean premixed inverted conical flame in an axisymmetric annular jet using `ff-bifbox`. (See also the previous study [wang_etal_2024](../wang_etal_2024).) The resulting system is very stiff and exhibits strong non-normality, which both represent significant numerical challenges. As such, the workflow given here is relatively fragile and may need to be adapted using various mesh refinement parameters and solver settings. 
@@ -45,14 +45,14 @@ The boundary conditions are
 
 where $`u_{\mathrm{Pl}}(r)=2\left(\frac{\left(1-4r^2\right)\log D_{\mathrm{cb}}-\left(1-D^2_{\mathrm{cb}}\right)\log(2r)}{1-D_{\mathrm{cb}}^2+\left(1+D_{cb}^2\right)\log D_{\mathrm{cb}}}\right)`$.
 
-The present implementaton is based on a weak formulation of these equations. Test functions are introduced and the equations are integrated over the domain $\Omega$ with boundary $`\partial\Omega = \Gamma_{\mathrm{in}} + \Gamma_{\mathrm{nozz}} + \Gamma_{\mathrm{wall}} + \Gamma_{\mathrm{cb}} + \Gamma_{\mathrm{axis}} + \Gamma_{\mathrm{lat}} + \Gamma_{\mathrm{out}}`$. Solutions $`\vec{q} = \left(u_i, Y, T, p\right)^T`$ are sought, in the appropriate spaces, such that for all test functions $`\vec{\check{q}} = \left(\check{u}_i, \check{Y}, \check{T}, \check{p}\right)^T`$,
+The present implementaton is based on a weak formulation of these equations. Test functions are introduced and the equations are integrated over the axisymmetric domain $\Omega$ with boundary $`\partial\Omega = \Gamma_{\mathrm{in}} + \Gamma_{\mathrm{nozz}} + \Gamma_{\mathrm{wall}} + \Gamma_{\mathrm{cb}} + \Gamma_{\mathrm{axis}} + \Gamma_{\mathrm{lat}} + \Gamma_{\mathrm{out}}`$. Solutions $`\vec{q} = \left(u_i, Y, T, p\right)^T`$ are sought, in the appropriate spaces, such that for all test functions $`\vec{\check{q}} = \left(\check{u}_i, \check{Y}, \check{T}, \check{p}\right)^T`$,
 
 $$
 \begin{aligned}
 &\left(\check{u}_i,\frac{\partial u_i}{\partial t}+u_j\frac{\partial u_i}{\partial x_j}\right)_{\Omega} - \left(\frac{\partial \left(\check{u}_i T\right)}{\partial x_j},\delta_{ij}p - \frac{1}{Re}\tau_{ij}\right)_{\Omega} - \left(\check{u}_i,\hat{n}_jT\frac{\mu}{Re}\left(\frac{\partial u_j}{\partial x_i} - \tfrac{2}{3}\delta_{ij}\frac{\partial u_k}{\partial x_k}\right)+\tfrac{1}{2}u_i\min\left(0,u_j\hat{n}_j\right)\right)_{\Gamma_{\mathrm{lat}}\cup\Gamma_{\mathrm{out}}} \\
 &+ \left(\check{Y},\frac{\partial Y}{\partial t}+u_i\frac{\partial Y}{\partial x_i} + T\mathcal{Q}\right)_{\Omega} + \left(\frac{\partial \left(\check{Y}T\right)}{\partial x_i},\frac{\mu}{Pr Re Le}\frac{\partial Y}{\partial x_i}\right)_{\Omega} \\
 &+ \left(\check{T},\frac{\partial T}{\partial t}+u_i\frac{\partial T}{\partial x_i} - \frac{h_c\min(1,\phi)}{\mathrm{AFR}_{m,\mathrm{st}}+\phi} T\mathcal{Q}\right)_{\Omega} + \left(\frac{\partial \left(\check{T}T\right)}{\partial x_i},\frac{\mu}{Re Pr}\frac{\partial T}{\partial x_i}\right)_{\Omega} \\
-&+ \left(\check{p},\frac{\partial T}{\partial t}+u_i\frac{\partial T}{\partial x_i} - T\frac{\partial u_i}{\partial x_i}\right)_{\Omega} = 0
+&+ \left(\check{p},\frac{\partial T}{\partial t}+u_i\frac{\partial T}{\partial x_i} - T\frac{\partial u_i}{\partial x_i}\right)_{\Omega} = 0.
 \end{aligned}
 $$
 
@@ -172,6 +172,7 @@ ff-mpirun -np $nproc hopfcontinue.md -v 0 -dir $workdir -fi axi_lowfreq_phi_0p80
 ```
 
 9. Compute double-Hopf point where high- and low-frequency modes exchange primacy
+(replace the `##` in the gueses with appropriate values near the intersection of the neutral curves)
 ```sh
 export highfreq_guess="axi_highfreq_dec_##.hopf"
 export lowfreq_guess="axi_lowfreq_dec_##.hopf"
