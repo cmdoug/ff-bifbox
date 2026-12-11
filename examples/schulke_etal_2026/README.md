@@ -172,7 +172,7 @@ ff-mpirun -np $nproc hopfcontinue.md -v 0 -dir $workdir -fi axi_lowfreq_phi_0p80
 ```
 
 9. Compute double-Hopf point where high- and low-frequency modes exchange primacy
-(replace the `##` in the gueses with appropriate values near the intersection of the neutral curves)
+(replace the `##` in the guesses with appropriate values near the intersection of the neutral curves)
 ```sh
 export highfreq_guess="axi_highfreq_dec_##.hopf"
 export lowfreq_guess="axi_lowfreq_dec_##.hopf"
