@@ -744,7 +744,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     ChangeNumbering(J, um3[], p2P); // FreeFEM to PETSc
     ik.im = sym;
     iomega = 1i*(omega1 - omega2);
-    if (res1x != 2) {
+    if (abs(res1x) != 2) {
       J = vJ(XMh, XMh, tgv = TGV);
       KSPSolve(J, p2P, p2P);
       gamma22 = 0.0;
@@ -803,7 +803,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     ChangeNumbering(J, um3[], qBB); // FreeFEM to PETSc
     ik.im = sym;
     iomega = 2i*omega2;
-    if (res1x != 2) {
+    if (abs(res1x) != 2) {
       J = vJ(XMh, XMh, tgv = TGV);
       KSPSolve(J, qBB, qBB);
       gamma12 = 0.0;
@@ -875,7 +875,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     um3[] = 0.5*um2[];
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
-    if (res1x == 2){
+    if (abs(res1x) == 2){
       um2[] = um[];
       ChangeNumbering(J, um[], q1m, inverse = true, exchange = true);
       ik.im = sym1;
@@ -919,7 +919,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     iomega3 = -iomega2;
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
-    if (res1x == 2){
+    if (abs(res1x) == 2){
       ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
       um2[] = um[];
       ik.im = sym2;
@@ -965,7 +965,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     iomega3 = -iomega2;
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
-    if (res1x == 2){
+    if (abs(res1x) == 2){
       ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
       um[] = conj(um[]);
       ChangeNumbering(J, um2[], q1m, inverse = true, exchange = true);
@@ -978,7 +978,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     }
     gamma21 += J(uma[], R);
 
-    if (res1x == 3){
+    if (abs(res1x) == 3){
       // B^3
       //  C: fundamental modification due to quadratic interaction of fundamental with 2nd order modification B
       ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
