@@ -744,7 +744,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     ChangeNumbering(J, um3[], p2P); // FreeFEM to PETSc
     ik.im = sym;
     iomega = 1i*(omega1 - omega2);
-    if (res1x != 2) {
+    if (abs(res1x) != 2) {
       J = vJ(XMh, XMh, tgv = TGV);
       KSPSolve(J, p2P, p2P);
       gamma22 = 0.0;
@@ -803,7 +803,7 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     ChangeNumbering(J, um3[], qBB); // FreeFEM to PETSc
     ik.im = sym;
     iomega = 2i*omega2;
-    if (res1x != 2) {
+    if (abs(res1x) != 2) {
       J = vJ(XMh, XMh, tgv = TGV);
       KSPSolve(J, qBB, qBB);
       gamma12 = 0.0;
@@ -856,27 +856,35 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     // B|B|^2
     //  B: fundamental modification due to higher harmonic
     ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
+    ChangeNumbering(J, um2[], qBB, inverse = true, exchange = true); // FreeFEM to PETSc
     ChangeNumbering(J, uma[], q2ma, inverse = true);
+    um[] = conj(um[]);
     sym = sym2;
     ik.im = -sym2;
     ik2.im = 2.0*sym2;
     iomega = -1i*omega2;
     iomega2 = 2i*omega2;
-    um[] = conj(um[]);
-    ChangeNumbering(J, um2[], qBB, inverse = true, exchange = true); // FreeFEM to PETSc
     R = vH(0, XMh, tgv = -10);
     IFMACRO(cubic)
     //  D: fundamental modification due to cubic self-interaction
-    ik.im = sym2;
     ik2.im = sym2;
-    ik3.im = -sym2;
-    iomega = 1i*omega2;
+    ik3.im = sym2;
     iomega2 = 1i*omega2;
-    iomega3 = -iomega2;
-    um2[] = 0.5*um[];
-    um3[] = conj(um[]);
+    iomega3 = 1i*omega2;
+    um2[] = conj(um[]);
+    um3[] = 0.5*um2[];
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
+    if (abs(res1x) == 2){
+      um2[] = um[];
+      ChangeNumbering(J, um[], q1m, inverse = true, exchange = true);
+      ik.im = sym1;
+      ik2.im = -sym2;
+      iomega = 1i*omega1;
+      iomega2 = -1i*omega2;
+      complex[int] temp = vdM(0, XMh, tgv = -10);
+      R -= gamma12*temp;
+    }
     beta2 += J(uma[], R);
 
     // A|B|^2
@@ -911,6 +919,16 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     iomega3 = -iomega2;
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
+    if (abs(res1x) == 2){
+      ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
+      um2[] = um[];
+      ik.im = sym2;
+      ik2.im = sym2;
+      iomega = 1i*omega2;
+      iomega2 = 1i*omega2;
+      complex[int] temp = vdM(0, XMh, tgv = -10);
+      R -= gamma22*temp;
+    }
     gamma11 += J(uma[], R);
 
 
@@ -947,9 +965,20 @@ if (ret > 0) { // Save solution if solver converged and output file is given
     iomega3 = -iomega2;
     R += vT(0, XMh, tgv = -10);
     ENDIFMACRO
+    if (abs(res1x) == 2){
+      ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
+      um[] = conj(um[]);
+      ChangeNumbering(J, um2[], q1m, inverse = true, exchange = true);
+      ik.im = -sym2;
+      ik2.im = sym1;
+      iomega = -1i*omega2;
+      iomega2 = 1i*omega1;
+      complex[int] temp = vdM(0, XMh, tgv = -10);
+      R -= conj(gamma22)*temp;
+    }
     gamma21 += J(uma[], R);
 
-    if (res1x == 3){
+    if (abs(res1x) == 3){
       // B^3
       //  C: fundamental modification due to quadratic interaction of fundamental with 2nd order modification B
       ChangeNumbering(J, um[], q2m, inverse = true, exchange = true);
